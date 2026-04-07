@@ -30,10 +30,16 @@ export default defineConfig({
     chunkSizeWarningLimit: 1500, // Cảnh báo khi chunk lớn
     rollupOptions: {
       output: {
-        manualChunks: {
-          // Tách vendor chunks
-          react: ["react", "react-dom"],
-          router: ["react-router-dom"],
+        manualChunks(id) {
+          if (id.includes("node_modules")) {
+            if (id.includes("react")) {
+              return "react";
+            }
+            if (id.includes("react-router-dom")) {
+              return "router";
+            }
+            return "vendor";
+          }
         },
       },
     },
